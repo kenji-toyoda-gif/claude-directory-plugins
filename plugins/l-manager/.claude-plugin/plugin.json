@@ -1,0 +1,23 @@
+{
+  "name": "l-manager",
+  "version": "1.0.0",
+  "description": "Lマネージャーの使い方を調べ、接続した公式LINEの業務データを閲覧し、管理者が許可した操作を依頼できます。",
+  "author": {
+    "name": "株式会社ライフアンドファイナンス"
+  },
+  "homepage": "https://line-manager.jp",
+  "displayName": "Lマネージャー",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://app.line-manager.jp/guide/ai-integration",
+  "privacyPolicyUrl": "https://line-manager.jp/privacy",
+  "supportUrl": "https://line-manager.jp/support",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "Lマネージャー",
+    "LINE",
+    "L Manager",
+    "予約",
+    "配信",
+    "顧客管理"
+  ]
+}
