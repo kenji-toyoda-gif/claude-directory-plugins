@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "next-room-guide": {
+      "type": "http",
+      "url": "https://next-room.jp/mcp"
+    },
+    "next-room-records": {
+      "type": "http",
+      "url": "https://next-room.jp/ai/private/mcp"
+    }
+  }
+}

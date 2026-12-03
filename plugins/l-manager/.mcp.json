@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "l-manager-workspace": {
+      "type": "http",
+      "url": "https://api.line-manager.jp/api/ai-apps/mcp"
+    }
+  }
+}

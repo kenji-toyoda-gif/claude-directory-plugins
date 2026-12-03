@@ -1,0 +1,23 @@
+{
+  "name": "next-room-guide",
+  "displayName": "NEXTROOM",
+  "version": "1.0.3",
+  "description": "NEXTROOM（ネクストルーム）の使い方を公開ガイドで調べ、本人が利用を許可した面談・タスク・支援実績を参照できます。",
+  "author": {
+    "name": "株式会社ライフ&ファイナンス",
+    "email": "support@next-room.jp"
+  },
+  "homepage": "https://next-room.jp",
+  "keywords": [
+    "NEXTROOM",
+    "ネクストルーム",
+    "面談",
+    "タスク",
+    "支援実績"
+  ],
+  "icon": "./assets/next-room-icon-512.png",
+  "documentationUrl": "https://next-room.jp/ai/guide",
+  "license": "SEE LICENSE IN LICENSE",
+  "privacyPolicyUrl": "https://next-room.jp/privacy",
+  "supportUrl": "https://next-room.jp/legal#provider-title"
+}

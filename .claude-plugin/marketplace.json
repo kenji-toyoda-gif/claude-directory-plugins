@@ -1,0 +1,21 @@
+{
+  "name": "life-and-finance-plugins",
+  "owner": {
+    "name": "kenji-toyoda-gif"
+  },
+  "metadata": {
+    "description": "LマネージャーとNEXTROOM（ネクストルーム）のClaude連携プラグイン"
+  },
+  "plugins": [
+    {
+      "name": "l-manager",
+      "source": "./plugins/l-manager",
+      "description": "Lマネージャーの使い方を調べ、接続した公式LINEの業務データを閲覧し、管理者が許可した操作を依頼できます。"
+    },
+    {
+      "name": "next-room-guide",
+      "source": "./plugins/next-room",
+      "description": "NEXTROOM（ネクストルーム）の使い方を公開ガイドで調べ、本人が利用を許可した面談・タスク・支援実績を参照できます。"
+    }
+  ]
+}
