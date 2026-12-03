@@ -1,0 +1,52 @@
+name: Merge reviewed plugin distribution
+on:
+  workflow_dispatch:
+    inputs:
+      head_sha:
+        description: 検証を完了した初回配布PRのコミットSHA
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: initial-plugin-distribution
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    if: github.repository == 'kenji-toyoda-gif/claude-directory-plugins' && github.ref == 'refs/heads/main' && github.actor == 'kenji-toyoda-gif'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - name: 検証済みの初回配布PRをマージする
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          VERIFIED_SHA: ${{ inputs.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERIFIED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$REPOSITORY/pulls/1" | jq -e --arg sha "$VERIFIED_SHA" --arg repo "$REPOSITORY" '
+            .state == "open" and .head.sha == $sha and .base.ref == "main" and
+            .head.ref == "feature/claude-directory-bundles" and .head.repo.full_name == $repo
+          ' >/dev/null
+          gh api "repos/$REPOSITORY/commits/$VERIFIED_SHA/status" | jq -e '
+            any(.statuses[]; .context == "claude-plugin-validation" and .state == "success")
+          ' >/dev/null
+
+          if result=$(gh pr merge 1 --repo "$REPOSITORY" --squash --match-head-commit "$VERIFIED_SHA" \
+            --author-email '41898282+github-actions[bot]@users.noreply.github.com' \
+            --subject '✨ feat: LマネージャーとNEXTROOMのClaude連携を配布する (#1)' --body '' 2>&1); then
+            echo '検証済みの配布PRをマージしました。'
+          elif [[ "$result" == *"Invalid email address"* ]]; then
+            # botのメールを指定できない場合、検証済みコミットの作成者情報を維持する。
+            gh pr merge 1 --repo "$REPOSITORY" --rebase --match-head-commit "$VERIFIED_SHA"
+          else
+            echo "$result" >&2
+            exit 1
+          fi

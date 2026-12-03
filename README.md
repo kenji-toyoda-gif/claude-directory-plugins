@@ -1,0 +1,1 @@
+# LマネージャーとNEXTROOMのClaude用プラグイン
